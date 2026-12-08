@@ -6,7 +6,7 @@ import { isTauri } from "./usePetInput";
  *
  * Whenever the cursor moves, we check whether it is over one of Momo's shapes
  * (elements inside `[data-hit]`). If not, the window ignores the mouse so clicks
- * fall through to whatever is underneath. The tray option "滑鼠穿透" makes the whole
+ * fall through to whatever is underneath. The tray option "Click-through" makes the whole
  * pet click-through.
  */
 export function useClickThrough() {

@@ -1,88 +1,98 @@
-# 桃桃 Momo 🌸 — 陪你打字的六角恐龙桌面宠物
+# Momo 🌸 — an axolotl desktop pet that types along with you
 
-一只粉红色的六角恐龙住在你的桌面上：你打字它也打字，你动滑鼠它也动滑鼠，点它会吃草莓，摸摸头会害羞，太久没理它就会睡着。
+**English** · [简体中文](README.zh-CN.md)
 
-*A cute axolotl desktop pet for Windows that types along with you. Built with Tauri v2, Rust and Vue 3.*
+Momo is a little pink axolotl that lives on your desktop. When you type, Momo types. When you use the mouse, Momo uses its mouse. Click it to feed it a strawberry, rub its head to make it blush, and leave it alone for a while and it falls asleep.
 
-![Momo 的六种状态](docs/states.png)
+Built with **Tauri v2**, **Rust** and **Vue 3**. For Windows 10 / 11.
 
-## 功能
+![Momo's six states](docs/states.png)
+
+## Features
 
 | | |
 |---|---|
-| ⌨️ **跟着你打字** | 在任何程序里打字，桃桃都会跟着敲键盘，按到的键会亮起来。打越快外鳃抖越快，打得飞快时还会吐泡泡。 |
-| 🖱️ **跟着你用滑鼠** | 你移动滑鼠时，它会把一只手放回滑鼠上，跟着你的方向移动；你点击时它也同步按一下。 |
-| 👀 **眼睛跟着游标** | 不管游标在屏幕的哪里，桃桃都会看着它。 |
-| 🍓 **点它会吃草莓** | 草莓送进嘴里、嚼嚼嚼、脸颊鼓起来，然后变出一颗新的。 |
-| 💕 **摸摸头** | 游标在它头上来回摸几下，外鳃会开心地扇动、冒出爱心。 |
-| 😴 **会睡觉** | 一分钟没有任何操作就会睡着，一有动静就醒来。 |
-| 🪟 **不挡你做事** | 窗口透明、永远在最上层；只有桃桃身体本身能点到，旁边的空白处可以直接点到下面的程序。 |
-| 🧲 **随意拖动** | 按住桃桃拖到任何地方，下次打开还在同一个位置。 |
-| 🔔 **系统托盘** | 显示/隐藏、大小（小/中/大）、滑鼠穿透、开机自动启动、退出。 |
+| ⌨️ **Types with you** | Type in any app and Momo taps along on its little keyboard, lighting up keys. The faster you type, the faster its gills wiggle, and really fast typing makes it blow bubbles. |
+| 🖱️ **Mouses with you** | Move your mouse and Momo puts a hand back on its own mouse and follows your direction; click and it clicks too. |
+| 👀 **Watches your cursor** | Its eyes follow the cursor anywhere on screen. |
+| 🍓 **Click to feed** | The strawberry goes into its mouth, chomp chomp, puffy cheeks, then a new strawberry appears. |
+| 💕 **Head pats** | Rub the cursor back and forth over its head: gills flutter and hearts pop out. |
+| 😴 **Naps** | After a minute without any input it falls asleep, and wakes up as soon as you're back. |
+| 🪟 **Stays out of your way** | Transparent and always on top. Only Momo's body catches clicks; the empty space around it lets clicks through to the app underneath. |
+| 🧲 **Drag anywhere** | Hold and drag Momo anywhere. It remembers where it was next time. |
+| 🔔 **Tray menu** | Show / hide, size (S / M / L), click-through, start with Windows, language (English / 简体中文), quit. |
 
-## 🔒 隐私
+The tray menu uses English by default and switches to Chinese automatically on a Chinese system. You can change it any time under **Language / 语言**.
 
-桃桃需要监听全局键盘和滑鼠才能跟着你动，所以这里说清楚它做了什么、没做什么：
+## 🔒 Privacy
 
-- **只知道「有按键」，不知道「按了哪个键」**：Rust 那一侧收到按键时，只传一个 `key` 事件给画面，按键内容在一开始就被丢掉了（见 [`src-tauri/src/input.rs`](src-tauri/src/input.rs)）。
-- **不记录、不存档、不联网**：所有输入只在内存里用来驱动动画，程序没有任何网络请求。
-- 程序码完全开源，欢迎检查。
+Momo listens to global keyboard and mouse input so it can react to what you do. Here is exactly what it does and does not do:
 
-## 下载
+- **It knows *that* a key was pressed, never *which* key.** The Rust listener throws the key code away immediately and only forwards a plain `key` event (see [`src-tauri/src/input.rs`](src-tauri/src/input.rs)).
+- **Nothing is logged, saved or sent anywhere.** Input only drives the animation, in memory. The app makes no network requests.
+- It's all open source, so you can check for yourself.
 
-到 [Releases](../../releases) 下载最新的 `Momo_x.x.x_x64-setup.exe`，双击安装即可。
-支持 Windows 10 / 11。
+## Download
 
-## 自己编译
+Grab the latest build from [Releases](../../releases):
 
-**需要：**
-- [Node.js](https://nodejs.org/) 18 以上
-- [Rust](https://www.rust-lang.org/tools/install)（安装时选默认的 MSVC 工具链）
-- Microsoft C++ Build Tools 和 WebView2（Windows 11 自带 WebView2），详见 [Tauri 环境准备](https://v2.tauri.app/start/prerequisites/)
+- `Momo_x.x.x_x64-setup.exe` — installer (Start menu shortcut, can start with Windows)
+- `Momo-portable.exe` — no install, just double-click
+
+Windows may show a blue "Windows protected your PC" screen because the exe isn't code-signed. Click **More info → Run anyway**.
+
+## Build it yourself
+
+**Requirements**
+- [Node.js](https://nodejs.org/) 18+
+- [Rust](https://www.rust-lang.org/tools/install) (the default MSVC toolchain)
+- Microsoft C++ Build Tools and WebView2 (built into Windows 11). See [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```bash
 npm install
 
-npm run tauri:dev     # 开发模式，改程序码会自动刷新
-npm run tauri:build   # 打包 Windows 安装档 → src-tauri/target/release/bundle/nsis/
-npm run dev           # 只在浏览器里预览动画（不需要 Rust）
+npm run tauri:dev     # run the app with hot reload
+npm run tauri:build   # build the Windows installer → src-tauri/target/release/bundle/nsis/
+npm run dev           # preview the animations in a browser (no Rust needed)
 ```
 
-浏览器预览时可以在网址后加 `?demo=work`、`?demo=eat`、`?demo=happy`、`?demo=sleep` 直接看某个状态。
+In the browser preview, add `?demo=work`, `?demo=eat`, `?demo=happy` or `?demo=sleep` to the URL to jump to a state.
 
-推上 GitHub 后，[GitHub Actions](.github/workflows/build.yml) 会在 Windows 机器上自动编译安装档；推一个 `v0.1.0` 这样的 tag 会自动建立 Release 草稿。
+No local setup? Push to GitHub and the [GitHub Actions workflow](.github/workflows/build.yml) builds the Windows installer and portable exe for you (Actions → latest run → Artifacts). Pushing a tag like `v0.1.0` also drafts a Release.
 
-## 项目结构
+## Project structure
 
 ```
 src/
-  App.vue                     状态机：打字 / 滑鼠 / 吃东西 / 摸头 / 睡觉，以及拖动和点击判断
-  components/MomoPet.vue      桃桃本体（SVG）和所有 CSS 动画
-  composables/usePetInput.ts  接收全局键盘滑鼠事件（浏览器预览时改用网页事件）
-  composables/useClickThrough.ts  只有桃桃身上能点，空白处滑鼠穿透
-  keyboard.ts                 小键盘的透视几何
+  App.vue                         State machine: typing / mouse / eating / petting / sleeping, drag vs click
+  components/MomoPet.vue          Momo itself (SVG) and all CSS animations
+  composables/usePetInput.ts      Receives global keyboard & mouse events (DOM events in browser preview)
+  composables/useClickThrough.ts  Only Momo's body is clickable; empty space passes clicks through
+  keyboard.ts                     Perspective geometry of the little keyboard
 src-tauri/
-  src/input.rs                全局键盘滑鼠监听（rdev），不传按键内容
-  src/tray.rs                 系统托盘菜单
-  src/lib.rs                  插件：单一实例、开机自启、记住窗口位置
+  src/input.rs                    Global keyboard & mouse listener (rdev), never forwards key codes
+  src/tray.rs                     Tray menu
+  src/i18n.rs                     Tray menu text (English / 简体中文)
+  src/lib.rs                      Plugins: single instance, autostart, remember window position
 docs/
-  momo-idle.svg, momo-typing.svg  原始角色设计稿
+  momo-idle.svg, momo-typing.svg  Original character artwork
 ```
 
-## 自订
+## Customising
 
-- **调整反应**：`src/App.vue` 最上面的常数，例如几秒后睡觉 `SLEEP_AFTER_MS`、摸头的灵敏度 `PET_DISTANCE`。
-- **换造型或配色**：角色全部在 `src/components/MomoPet.vue` 里，每个部位都是独立的 `<g>`（`gill-l`、`head`、`cheek`、`mouth`、`food`、`paw` …），可以直接改颜色或换成你自己画的 SVG。
+- **Behaviour**: the constants at the top of `src/App.vue`, e.g. `SLEEP_AFTER_MS` (time before napping) or `PET_DISTANCE` (head-pat sensitivity).
+- **Look**: the whole character is in `src/components/MomoPet.vue`. Every part is its own `<g>` (`gill-l`, `head`, `cheek`, `mouth`, `food`, `paw` …), so you can recolour it or swap in your own SVG.
+- **Translations**: add a language in `src-tauri/src/i18n.rs`.
 
-## 接下来想做
+## Roadmap
 
-- [ ] 更多待机彩蛋：吐泡泡、在水里漂浮、伸懒腰
-- [ ] 打字统计：今天陪你打了多少字
-- [ ] 换装：帽子、围巾、节日造型
-- [ ] 多国语言托盘菜单
+- [ ] More idle animations: blowing bubbles, floating, stretching
+- [ ] Typing stats: how many keys Momo typed with you today
+- [ ] Outfits: hats, scarves, seasonal looks
+- [ ] More languages
 
-## 授权
+## License
 
 [MIT](LICENSE) © 2026 Tey Yoong Ming
 
-桃桃 Momo 的角色设计是本项目原创，和程序码一样以 MIT 授权释出。
+The Momo character is original to this project and released under the same MIT license as the code.

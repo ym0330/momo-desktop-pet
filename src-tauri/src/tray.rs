@@ -1,87 +1,34 @@
-//! System tray menu: show/hide, size, click-through, autostart, quit.
+//! System tray menu: show/hide, size, click-through, autostart, language, quit.
 
+use crate::i18n::{self, Lang};
+use std::sync::Mutex;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, LogicalSize, Manager, Runtime};
 use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_window_state::{AppHandleExt, StateFlags};
 
-const SIZES: [(&str, &str, f64); 3] = [
-    ("size-small", "小", 170.0),
-    ("size-medium", "中", 240.0),
-    ("size-large", "大", 320.0),
-];
+const TRAY_ID: &str = "momo-tray";
+const SIZES: [(&str, f64); 3] = [("size-small", 170.0), ("size-medium", 240.0), ("size-large", 320.0)];
+
+/// Menu state that has to survive rebuilding the menu (e.g. after a language change).
+struct TrayState {
+    lang: Lang,
+    click_through: bool,
+}
 
 pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
-    let toggle = MenuItem::with_id(app, "toggle", "显示 / 隐藏桃桃", true, None::<&str>)?;
+    let lang = i18n::load(app);
+    app.manage(Mutex::new(TrayState { lang, click_through: false }));
 
-    let size_items = SIZES
-        .iter()
-        .map(|(id, label, _)| MenuItem::with_id(app, *id, *label, true, None::<&str>))
-        .collect::<tauri::Result<Vec<_>>>()?;
-    let size_refs: Vec<&dyn tauri::menu::IsMenuItem<R>> =
-        size_items.iter().map(|item| item as &dyn tauri::menu::IsMenuItem<R>).collect();
-    let size_menu = Submenu::with_items(app, "大小", true, &size_refs)?;
+    let menu = build_menu(app, lang, false)?;
 
-    let click_through =
-        CheckMenuItem::with_id(app, "click-through", "滑鼠穿透（不挡点击）", true, false, None::<&str>)?;
-
-    let autostart_enabled = app.autolaunch().is_enabled().unwrap_or(false);
-    let autostart =
-        CheckMenuItem::with_id(app, "autostart", "开机自动启动", true, autostart_enabled, None::<&str>)?;
-
-    let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
-
-    let menu = Menu::with_items(
-        app,
-        &[
-            &toggle,
-            &size_menu,
-            &click_through,
-            &autostart,
-            &PredefinedMenuItem::separator(app)?,
-            &quit,
-        ],
-    )?;
-
-    let click_through_item = click_through.clone();
-    let autostart_item = autostart.clone();
-
-    TrayIconBuilder::with_id("momo-tray")
+    TrayIconBuilder::with_id(TRAY_ID)
         .icon(app.default_window_icon().cloned().expect("app icon missing"))
-        .tooltip("桃桃 Momo")
+        .tooltip("Momo")
         .menu(&menu)
         .show_menu_on_left_click(false)
-        .on_menu_event(move |app, event| match event.id.as_ref() {
-            "toggle" => toggle_window(app),
-            "click-through" => {
-                let on = click_through_item.is_checked().unwrap_or(false);
-                let _ = app.emit_to("main", "click-through", on);
-            }
-            "autostart" => {
-                let launcher = app.autolaunch();
-                let result = if autostart_item.is_checked().unwrap_or(false) {
-                    launcher.enable()
-                } else {
-                    launcher.disable()
-                };
-                if let Err(error) = result {
-                    eprintln!("[momo] autostart change failed: {error}");
-                    let _ = autostart_item.set_checked(launcher.is_enabled().unwrap_or(false));
-                }
-            }
-            "quit" => {
-                let _ = app.save_window_state(StateFlags::POSITION | StateFlags::SIZE);
-                app.exit(0);
-            }
-            id => {
-                if let Some((_, _, px)) = SIZES.iter().find(|(size_id, _, _)| *size_id == id) {
-                    if let Some(window) = app.get_webview_window("main") {
-                        let _ = window.set_size(LogicalSize::new(*px, *px));
-                    }
-                }
-            }
-        })
+        .on_menu_event(|app, event| handle_menu(app, event.id.as_ref()))
         .on_tray_icon_event(|tray, event| {
             if let TrayIconEvent::Click {
                 button: MouseButton::Left,
@@ -95,6 +42,95 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .build(app)?;
 
     Ok(())
+}
+
+fn build_menu<R: Runtime>(app: &AppHandle<R>, lang: Lang, click_through: bool) -> tauri::Result<Menu<R>> {
+    let t = lang.text();
+
+    let toggle = MenuItem::with_id(app, "toggle", t.toggle, true, None::<&str>)?;
+    let small = MenuItem::with_id(app, "size-small", t.small, true, None::<&str>)?;
+    let medium = MenuItem::with_id(app, "size-medium", t.medium, true, None::<&str>)?;
+    let large = MenuItem::with_id(app, "size-large", t.large, true, None::<&str>)?;
+    let size_menu = Submenu::with_items(app, t.size, true, &[&small, &medium, &large])?;
+
+    let through = CheckMenuItem::with_id(app, "click-through", t.click_through, true, click_through, None::<&str>)?;
+    let autostart_on = app.autolaunch().is_enabled().unwrap_or(false);
+    let autostart = CheckMenuItem::with_id(app, "autostart", t.autostart, true, autostart_on, None::<&str>)?;
+
+    let english = CheckMenuItem::with_id(app, "lang-en", "English", true, lang == Lang::En, None::<&str>)?;
+    let chinese = CheckMenuItem::with_id(app, "lang-zh-cn", "简体中文", true, lang == Lang::ZhCn, None::<&str>)?;
+    let lang_menu = Submenu::with_items(app, t.language, true, &[&english, &chinese])?;
+
+    let quit = MenuItem::with_id(app, "quit", t.quit, true, None::<&str>)?;
+
+    Menu::with_items(
+        app,
+        &[
+            &toggle,
+            &size_menu,
+            &through,
+            &autostart,
+            &lang_menu,
+            &PredefinedMenuItem::separator(app)?,
+            &quit,
+        ],
+    )
+}
+
+fn handle_menu<R: Runtime>(app: &AppHandle<R>, id: &str) {
+    match id {
+        "toggle" => toggle_window(app),
+        "click-through" => {
+            let on = {
+                let state = app.state::<Mutex<TrayState>>();
+                let mut state = state.lock().unwrap();
+                state.click_through = !state.click_through;
+                state.click_through
+            };
+            let _ = app.emit_to("main", "click-through", on);
+        }
+        "autostart" => {
+            let launcher = app.autolaunch();
+            let result = if launcher.is_enabled().unwrap_or(false) {
+                launcher.disable()
+            } else {
+                launcher.enable()
+            };
+            if let Err(error) = result {
+                eprintln!("[momo] autostart change failed: {error}");
+            }
+            rebuild_menu(app);
+        }
+        "lang-en" | "lang-zh-cn" => {
+            let lang = if id == "lang-en" { Lang::En } else { Lang::ZhCn };
+            app.state::<Mutex<TrayState>>().lock().unwrap().lang = lang;
+            i18n::save(app, lang);
+            rebuild_menu(app);
+        }
+        "quit" => {
+            let _ = app.save_window_state(StateFlags::POSITION | StateFlags::SIZE);
+            app.exit(0);
+        }
+        _ => {
+            if let Some((_, px)) = SIZES.iter().find(|(size_id, _)| *size_id == id) {
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.set_size(LogicalSize::new(*px, *px));
+                }
+            }
+        }
+    }
+}
+
+/// Rebuild so labels and check marks always match the real state.
+fn rebuild_menu<R: Runtime>(app: &AppHandle<R>) {
+    let (lang, click_through) = {
+        let state = app.state::<Mutex<TrayState>>();
+        let state = state.lock().unwrap();
+        (state.lang, state.click_through)
+    };
+    if let (Some(tray), Ok(menu)) = (app.tray_by_id(TRAY_ID), build_menu(app, lang, click_through)) {
+        let _ = tray.set_menu(Some(menu));
+    }
 }
 
 fn toggle_window<R: Runtime>(app: &AppHandle<R>) {

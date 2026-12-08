@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "桃桃 Momo",
+        "title": "Momo",
         "width": 240,
         "height": 240,
         "resizable": false,
@@ -33,7 +33,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "category": "Entertainment",
     "shortDescription": "A cute axolotl desktop pet",
     "icon": [
@@ -45,7 +47,10 @@
     ],
     "windows": {
       "nsis": {
-        "languages": ["SimpChinese", "English"],
+        "languages": [
+          "English",
+          "SimpChinese"
+        ],
         "displayLanguageSelector": true
       }
     }

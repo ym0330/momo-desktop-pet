@@ -2,7 +2,7 @@
   "name": "momo-desktop-pet",
   "private": true,
   "version": "0.1.0",
-  "description": "桃桃 Momo — a cute axolotl desktop pet that types along with you.",
+  "description": "Momo — a cute axolotl desktop pet that types along with you.",
   "type": "module",
   "scripts": {
     "dev": "vite",
