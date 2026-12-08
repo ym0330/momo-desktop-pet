@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>桃桃 Momo — typing with keyboard and mouse</title>
+  <style>
+    #momo * { transform-box: fill-box; }
+    #upper { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; transform-box: view-box; }
+    #body { animation: squish 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+    #gill-left { animation: wiggleL 0.5s ease-in-out infinite; transform-origin: 100% 60%; }
+    #gill-right { animation: wiggleR 0.5s ease-in-out infinite; transform-origin: 0% 60%; }
+    #eye-left, #eye-right { animation: blink 4.5s infinite; transform-origin: 50% 50%; }
+    #tail { animation: sway 2.8s ease-in-out infinite; transform-origin: 0% 80%; }
+    #paw-right { animation: tap 0.3s ease-in-out infinite; }
+    #paw-left { animation: nudge 1.6s ease-in-out infinite; }
+    #mouse { animation: nudge 1.6s ease-in-out infinite; }
+    .click { animation: clk 1.6s steps(1) infinite; opacity: 0; }
+    .key { animation: press 0.6s steps(1) infinite; }
+    .key:nth-of-type(3n) { animation-delay: 0.2s; } .key:nth-of-type(3n+1) { animation-delay: 0.4s; }
+    .bub { animation: rise 2.4s ease-out infinite; transform-origin: 50% 50%; }
+    .b2 { animation-delay: 0.8s; } .b3 { animation-delay: 1.6s; }
+    @keyframes tap { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes nudge { 0%,100% { transform: translate(0,0); } 30% { transform: translate(-4px,2px); } 60% { transform: translate(3px,-1px); } }
+    @keyframes clk { 0%,70%,100% { opacity: 0; } 75% { opacity: 1; } }
+    @keyframes press { 0% { fill: #FFFFFF; } 50% { fill: #FFC2D4; } }
+    @keyframes rise { 0% { transform: translateY(20px) scale(0.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-20px) scale(1); opacity: 0; } }
+    @keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes squish { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.02,0.98); } }
+    @keyframes wiggleL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+    @keyframes wiggleR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+    @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { #momo * { animation: none !important; } }
+  </style>
+
+  <g id="momo" stroke="#4A2B3A" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse id="shadow" cx="200" cy="362" rx="110" ry="11" fill="#4A2B3A" opacity="0.12" stroke="none"/>
+
+    <g id="tail">
+      <path d="M268 292 C326 296 368 258 374 206 C352 236 318 254 282 258 Z" fill="#FFB3C9" stroke-width="5"/>
+      <path d="M300 270 C330 262 352 240 362 220" fill="none" stroke="#FF8FB1" stroke-width="3"/>
+    </g>
+
+    <g id="feet">
+      <ellipse cx="142" cy="346" rx="24" ry="13" fill="#FFB3C9" stroke-width="5"/>
+      <ellipse cx="258" cy="346" rx="24" ry="13" fill="#FFB3C9" stroke-width="5"/>
+      <path d="M132 340 v8 M142 339 v9 M152 340 v8 M248 340 v8 M258 339 v9 M268 340 v8" stroke-width="2.5"/>
+    </g>
+
+    <g id="body">
+      <ellipse cx="200" cy="282" rx="94" ry="72" fill="#FFC2D4" stroke-width="5"/>
+      <ellipse id="belly" cx="200" cy="298" rx="58" ry="46" fill="#FFE8EF" stroke="none"/>
+      <path d="M176 262 q24 -6 48 0 M172 282 q28 -6 56 0" fill="none" stroke="#FFC2D4" stroke-width="3"/>
+    </g>
+
+    <g id="upper">
+      <g id="gill-left">
+        <path d="M98 122 C72 88 38 90 42 112 C46 132 76 134 98 142 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M88 160 C52 150 30 168 42 186 C54 200 82 186 94 176 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M98 198 C70 214 60 240 78 246 C96 252 108 228 112 212 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M90 128 C74 112 58 108 52 112 M82 170 C64 168 52 174 48 180 M100 212 C88 224 82 236 80 240" fill="none" stroke="#FF6E9C" stroke-width="3"/>
+      </g>
+      <g id="gill-right">
+        <path d="M302 122 C328 88 362 90 358 112 C354 132 324 134 302 142 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M312 160 C348 150 370 168 358 186 C346 200 318 186 306 176 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M302 198 C330 214 340 240 322 246 C304 252 292 228 288 212 Z" fill="#FF8FB1" stroke-width="5"/>
+        <path d="M310 128 C326 112 342 108 348 112 M318 170 C336 168 348 174 352 180 M300 212 C312 224 318 236 320 240" fill="none" stroke="#FF6E9C" stroke-width="3"/>
+      </g>
+
+      <g id="head">
+        <ellipse cx="200" cy="170" rx="118" ry="94" fill="#FFC2D4" stroke-width="5"/>
+        <circle cx="168" cy="102" r="5" fill="#FFA6C2" stroke="none"/>
+        <circle cx="186" cy="92" r="3.5" fill="#FFA6C2" stroke="none"/>
+        <circle cx="226" cy="96" r="5" fill="#FFA6C2" stroke="none"/>
+        <circle cx="244" cy="108" r="3" fill="#FFA6C2" stroke="none"/>
+        <path d="M118 128 Q132 104 158 94" fill="none" stroke="#FFFFFF" stroke-width="7" opacity="0.65"/>
+      </g>
+
+      <g id="cheek-left"><ellipse cx="124" cy="206" rx="17" ry="10" fill="#FF8FAA" stroke="none" opacity="0.8"/></g>
+      <g id="cheek-right"><ellipse cx="276" cy="206" rx="17" ry="10" fill="#FF8FAA" stroke="none" opacity="0.8"/></g>
+
+      <g id="eye-left">
+        <circle cx="154" cy="176" r="21" fill="#2B1B24" stroke="none"/>
+        <circle id="pupil-left-shine" cx="161" cy="167" r="8" fill="#FFFFFF" stroke="none"/>
+        <circle cx="147" cy="186" r="3.5" fill="#FFFFFF" stroke="none"/>
+      </g>
+      <g id="eye-right">
+        <circle cx="246" cy="176" r="21" fill="#2B1B24" stroke="none"/>
+        <circle id="pupil-right-shine" cx="253" cy="167" r="8" fill="#FFFFFF" stroke="none"/>
+        <circle cx="239" cy="186" r="3.5" fill="#FFFFFF" stroke="none"/>
+      </g>
+
+      <g id="mouth">
+        <path d="M184 202 Q200 230 216 202 Q200 208 184 202 Z" fill="#8E2E4C" stroke-width="4"/>
+        <path d="M190 214 Q200 226 210 214 Q200 209 190 214 Z" fill="#FF7E9C" stroke="none"/>
+      </g>
+    </g>
+
+
+    <g id="mousepad"><path d="M84 300 L150 300 L154 350 L78 350 Z" fill="#FFE3EC" stroke-width="4"/></g>
+    <g id="mouse">
+      <ellipse cx="117" cy="322" rx="20" ry="27" fill="#FFFFFF" stroke-width="4.5"/>
+      <path d="M97 326 Q117 334 137 326" fill="none" stroke-width="3"/>
+      <path d="M117 330 L117 349" stroke-width="3"/>
+      <rect id="mouse-wheel" x="113.5" y="333" width="7" height="10" rx="3.5" fill="#FF8FB1" stroke-width="2.5"/>
+      <path class="click" d="M98 330 Q100 346 116 349 L116 331 Q104 331 98 330 Z" fill="#FFC2D4" stroke="none"/>
+    </g>
+    <g id="keyboard">
+      <path d="M160.0 300 L304.0 300 L316.0 340 L148.0 340 Z" fill="#EEF1F7" stroke-width="4.5"/>
+      <path d="M148.0 340 L316.0 340 L316.0 350 Q316.0 354 312.0 354 L152.0 354 Q148.0 354 148.0 350 Z" fill="#C9D0DE" stroke-width="4.5"/>
+      <rect x="165.8" y="304" width="21.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="192.3" y="304" width="79.4" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="277.0" y="304" width="21.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="163.1" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="174.8" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="186.5" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="198.2" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="209.9" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="221.6" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="233.2" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="244.9" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="256.6" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="268.3" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="280.0" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="291.7" y="313" width="9.2" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="160.4" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="172.5" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="184.7" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="196.8" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="209.0" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="221.1" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="233.2" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="245.4" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="257.5" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="269.7" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="281.8" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="294.0" y="322" width="9.6" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="157.7" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="169.3" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="180.9" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="192.6" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="204.2" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="215.8" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="227.4" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect class="key" x="239.1" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="250.7" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="262.3" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="273.9" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="285.6" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+      <rect x="297.2" y="331" width="9.1" height="6.5" rx="2" fill="#FFFFFF" stroke-width="1.8"/>
+    </g>
+    <g id="paw-left">
+      <path d="M114 254 C98 262 94 284 100 298 C106 310 116 316 128 314 C138 312 140 299 132 295 C124 290 128 272 128 254 Z" fill="#FFC2D4" stroke-width="4.5"/>
+      <ellipse cx="111" cy="316" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+      <ellipse cx="120" cy="319" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+      <ellipse cx="129" cy="317" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+    </g>
+    <g id="paw-right">
+      <path d="M286 254 C302 262 304 286 294 298 C282 310 264 316 250 314 C240 313 240 299 248 296 C260 292 268 274 274 254 Z" fill="#FFC2D4" stroke-width="4.5"/>
+      <ellipse cx="243" cy="315" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+      <ellipse cx="251" cy="318" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+      <ellipse cx="259" cy="316" rx="5" ry="4.5" fill="#FFC2D4" stroke-width="3.2"/>
+    </g>
+    <g id="bubbles" fill="#FFFFFF" fill-opacity="0.7" stroke="#FF8FB1" stroke-width="3">
+      <circle class="bub b1" cx="330" cy="92" r="9"/>
+      <circle class="bub b2" cx="352" cy="62" r="7"/>
+      <circle class="bub b3" cx="318" cy="44" r="5"/>
+    </g>
+  </g>
+</svg>

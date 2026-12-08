@@ -1,0 +1,20 @@
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  /* In a normal browser tab (npm run dev) give Momo a soft backdrop so it's easy to see. */
+  background: transparent;
+}
+
+body.browser-preview {
+  background: #fdf6f0;
+}
